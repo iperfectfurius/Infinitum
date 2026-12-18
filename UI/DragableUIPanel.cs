@@ -22,7 +22,8 @@ namespace Infinitum.UI
 
         private void DragStart(UIMouseEvent evt)
 		{
-			offset = new Vector2(evt.MousePosition.X - Left.Pixels, evt.MousePosition.Y - Top.Pixels);
+			CalculatedStyle dimensions = GetDimensions();
+			offset = new Vector2(evt.MousePosition.X - dimensions.X, evt.MousePosition.Y - dimensions.Y);
 			dragging = true;
 		}
 		private void DragEnd(UIMouseEvent evt)
@@ -30,8 +31,9 @@ namespace Infinitum.UI
 			Vector2 end = evt.MousePosition;
 			dragging = false;
 
-			Left.Set(end.X - offset.X, 0f);
-			Top.Set(end.Y - offset.Y, 0f);
+			CalculatedStyle parentDimensions = Parent.GetInnerDimensions();
+			Left.Set(end.X - offset.X - parentDimensions.X, 0f);
+			Top.Set(end.Y - offset.Y - parentDimensions.Y, 0f);
 
 			Recalculate();
 		}
@@ -46,8 +48,9 @@ namespace Infinitum.UI
 
 			if (dragging)
 			{
-				Left.Set(Main.mouseX - offset.X, 0f); 
-				Top.Set(Main.mouseY - offset.Y, 0f);
+				CalculatedStyle parentDimensions = Parent.GetInnerDimensions();
+				Left.Set(Main.mouseX - offset.X - parentDimensions.X, 0f); 
+				Top.Set(Main.mouseY - offset.Y - parentDimensions.Y, 0f);
 				Recalculate();
 			}
 

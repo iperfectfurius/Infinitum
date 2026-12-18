@@ -1,7 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.UI;
 
@@ -10,7 +9,7 @@ namespace Infinitum.UI
     internal class ExpBarUI : UIState
     {
         public static ExpBarUI Instance;
-        public static Vector2 DefaultPos = new Vector2(Main.screenWidth - maxWidth - 50, 71);
+        public static Vector2 DefaultPos = new(Main.screenWidth - maxWidth - 50, 71);
         public DragableUIPanel bar;
         public UIPanel ExpBar;
         public UIText level;
@@ -37,11 +36,11 @@ namespace Infinitum.UI
             bar.BorderColor = new Color(0, 0, 0, 50);
             bar.SetPadding(0);
             bar.OnMouseOver += Bar_OnMouseOver;
-            bar.OnMiddleClick += openStatsTab;
+            bar.OnMiddleClick += OpenStatsTab;
             //bar.OnMouseUp += setPos;
             bar.continueStuff = true;
 
-            addUIElementsToPanel();
+            AddUIElementsToPanel();
             //not consistent
             bar.Left.Set(DefaultPos.X, 0f);
             bar.Top.Set(DefaultPos.Y, 0f);
@@ -49,7 +48,7 @@ namespace Infinitum.UI
             Append(bar);
         }
 
-        private void setPos(UIMouseEvent evt, UIElement listeningElement)
+        private void SetPos(UIMouseEvent evt, UIElement listeningElement)
         {
         }
 
@@ -58,12 +57,12 @@ namespace Infinitum.UI
             //show exp
         }
 
-        private void openStatsTab(UIMouseEvent evt, UIElement listeningElement)
+        private void OpenStatsTab(UIMouseEvent evt, UIElement listeningElement)
         {
             InfinitumUI.Instance.Visible = !InfinitumUI.Instance.Visible;
         }
 
-        private void addUIElementsToPanel()
+        private void AddUIElementsToPanel()
         {
             ExpBar = new UIPanel();
             ExpBar.Width.Set(5, 0f);
@@ -83,22 +82,18 @@ namespace Infinitum.UI
             bar.Append(ExpBar);
             bar.Append(level);
         }
+
         public override void Draw(SpriteBatch spriteBatch)
         {
             base.Draw(spriteBatch);
         }
+
         public override void Update(GameTime gameTime)
         {
-            if (stats == null) {
-                base.Update(gameTime);
-                return;
-            }
-
-            //this goes on show??
-            if (stats.RecentChanged) UpdateAllStats();
-
+            if (stats != null && stats.RecentChanged) UpdateAllStats();
             base.Update(gameTime);
-
+            if (bar.Left.Percent == 0f && bar.Top.Percent == 0f)
+                ChangeOwnRelativePos(GetCurrentRelativePos());
         }
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
@@ -117,12 +112,39 @@ namespace Infinitum.UI
 
         public void ChangeOwnPos(Vector2 pos)
         {
-            bar.Left.Pixels = pos.X;
-            bar.Top.Pixels = pos.Y;
+            bar.Left.Set(pos.X, 0f);
+            bar.Top.Set(pos.Y, 0f);
         }
+
+        public void ChangeOwnRelativePos(Vector2 pos)
+        {
+            float relativeX = ClampRelative(pos.X);
+            float relativeY = ClampRelative(pos.Y);
+            bar.Left.Set(-bar.Width.Pixels * relativeX, relativeX);
+            bar.Top.Set(-bar.Height.Pixels * relativeY, relativeY);
+            bar.Recalculate();
+        }
+
+        public Vector2 GetCurrentRelativePos()
+        {
+            CalculatedStyle parentDimensions = GetInnerDimensions();
+            float availableWidth = Math.Max(1f, parentDimensions.Width - bar.Width.Pixels);
+            float availableHeight = Math.Max(1f, parentDimensions.Height - bar.Height.Pixels);
+            float relativeX = bar.Left.Percent != 0f ? bar.Left.Percent : bar.Left.Pixels / availableWidth;
+            float relativeY = bar.Top.Percent != 0f ? bar.Top.Percent : bar.Top.Pixels / availableHeight;
+            return new Vector2(ClampRelative(relativeX), ClampRelative(relativeY));
+        }
+
+        private static float ClampRelative(float value)
+        {
+            return Math.Max(0f, Math.Min(value, 1f));
+        }
+
         public Vector2 GetCurrentPos()
         {
-            return new Vector2(bar.Left.Pixels,bar.Top.Pixels);
+            CalculatedStyle parentDimensions = GetInnerDimensions();
+            CalculatedStyle barDimensions = bar.GetDimensions();
+            return new Vector2(barDimensions.X - parentDimensions.X, barDimensions.Y - parentDimensions.Y);
         }
     }
 }

@@ -51,7 +51,7 @@ namespace Infinitum.Items
 				SoundEngine.PlaySound(SoundID.Item113);
 			}
 				
-			return false; ;
+			return false;
         }
         public override void GrabRange(Player player, ref int grabRange)
         {

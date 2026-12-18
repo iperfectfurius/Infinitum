@@ -189,7 +189,7 @@ namespace Infinitum
                 tag.TryGet("TotalNpcsKilled", out totalNpcsKilled);
                 tag.TryGet("Activate", out activate);
 
-                playerSettings.loadMyData(tag.Get<TagCompound>("UI"));
+                playerSettings.LoadMyData(tag.Get<TagCompound>("UI"));
 
                 if (tempVer != version)
                 {
