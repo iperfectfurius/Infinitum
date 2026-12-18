@@ -1,8 +1,6 @@
-﻿global using Terraria.ModLoader;
+﻿global using System;
 global using Terraria;
-global using System;
-using System.Collections.Generic;
-using System.Text;
+global using Terraria.ModLoader;
 using Microsoft.Xna.Framework;
 
 namespace Infinitum.Skills
@@ -14,8 +12,6 @@ namespace Infinitum.Skills
         private string name;
         private string statName;
         private string displayName;
-        private char preText = '+';
-        private char postText = '%';
         private int level;
         private dynamic effectBuff;
         private float multiplierEffect;
@@ -36,12 +32,12 @@ namespace Infinitum.Skills
         public int MaxLevel { get => maxLevel; set => maxLevel = value; }
         public string DisplayName { get => displayName; set => displayName = value; }
         public float MultiplierEffect { get => multiplierEffect; set => multiplierEffect = value; }
-        public char PreText { get => preText; set => preText = value; }     
+        public char PreText { get; set; } = '+';
         public bool AutomaticMode { get => automaticMode; set => automaticMode = value; }
         public int BaseCost { get => baseCost; set => baseCost = value; }
         public int TotalSpend { get => totalSpend; set => totalSpend = value; }
         public SkillEnums.Type Type { get => type; set => type = value; }
-        public char PostText { get => postText; set => postText = value; }
+        public char PostText { get; set; } = '%';
 
         public Skill(int level)
         {
@@ -162,7 +158,7 @@ namespace Infinitum.Skills
         }
         public virtual string GetStatText()
         {
-            return $"{preText} {(effectBuff * 100):n2}{postText}";
+            return $"{PreText} {(effectBuff * 100):n2}{PostText}";
         }
         public virtual void CalcCost()
         {
