@@ -2,18 +2,13 @@
 using Infinitum.Skills;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Steamworks;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
 using Terraria.UI;
-using Terraria.Chat;
+
 //using IL.Terraria.ID;
 
 namespace Infinitum.UI
@@ -34,15 +29,6 @@ namespace Infinitum.UI
         UIList skillsElementsPanel = new();
         private bool firstTimeLoad = true;
 
-        private enum statsOrder : ushort
-        {
-            Level,
-            Exp,
-            ExpMultiplier,
-            TotalLevel,
-            TotalKills,
-            AverageXP
-        }
         public InfinitumUI()
         {
             inicializeUIElements();
@@ -361,16 +347,16 @@ namespace Infinitum.UI
         private void UpdateAllStats()
         {
             List<UIElement> skills = skillsElementsPanel._items;
-            if (firstTimeLoad) setOwnStatsToButtons(skills);
-            
+            if (firstTimeLoad) SetOwnStatsToButtons(skills);
+
             (float xpMultiplier, float multiplierFromDiff) = stats.GetTotalXpMultiplier;
 
-            statsTexts[(int)statsOrder.Level].SetText("Level: " + stats.Level);
-            statsTexts[(int)statsOrder.Exp].SetText($"Exp: {stats.Exp.ToString("n0")}/{stats.ExpToLevel} ({((float)stats.Exp / stats.ExpToLevel) * 100:n1}%)");
-            statsTexts[(int)statsOrder.ExpMultiplier].SetText($"XP Multiplier: {(xpMultiplier*100):n1}% +({multiplierFromDiff*100:n1}%)");
-            statsTexts[(int)statsOrder.TotalLevel].SetText($"Total Level: {stats.TotalLevel}");
-            statsTexts[(int)statsOrder.TotalKills].SetText("Total Kills: " + stats.TotalNpcsKilled);
-            statsTexts[(int)statsOrder.AverageXP].SetText($"Average XP: {stats.getAvgXP():n2}");
+            statsTexts[(int)UIElementsEnum.StatsOrder.Level].SetText("Level: " + stats.Level);
+            statsTexts[(int)UIElementsEnum.StatsOrder.Exp].SetText($"Exp: {stats.Exp.ToString("n0")}/{stats.ExpToLevel} ({((float)stats.Exp / stats.ExpToLevel) * 100:n1}%)");
+            statsTexts[(int)UIElementsEnum.StatsOrder.ExpMultiplier].SetText($"XP Multiplier: {(xpMultiplier * 100):n1}% +({multiplierFromDiff * 100:n1}%)");
+            statsTexts[(int)UIElementsEnum.StatsOrder.TotalLevel].SetText($"Total Level: {stats.TotalLevel}");
+            statsTexts[(int)UIElementsEnum.StatsOrder.TotalKills].SetText("Total Kills: " + stats.TotalNpcsKilled);
+            statsTexts[(int)UIElementsEnum.StatsOrder.AverageXP].SetText($"Average XP: {stats.getAvgXP():n2}");
             activateStatsButton.Text = stats.Activate ? "Disable Stats" : "Enable Stats";
             numbers.Text = stats.DisplayNumbers ? "Disable Numbers" : "Enable Numbers";
 
@@ -387,9 +373,9 @@ namespace Infinitum.UI
                 UIButton automaticButton = (UIButton)skill.Children.ElementAt(6);
 
                 skillText.SetText($"{stats.Skills[skillNumber].DisplayName}: {stats.Skills[skillNumber].GetStatText()}");
-                skillText.hoverText = $"Level: {ColorText.SetTextColor(stats.Skills[skillNumber].Level,ColorText.Blue)}" +
+                skillText.hoverText = $"Level: {ColorText.SetTextColor(stats.Skills[skillNumber].Level, ColorText.Blue)}" +
                     $" Total Level Spend: {stats.Skills[skillNumber].TotalSpend}";
-             
+
                 //skillText.hoverText = $"{ColorText.}";
 
                 costText.SetText($"{stats.Skills[skillNumber].Cost}");
@@ -398,7 +384,7 @@ namespace Infinitum.UI
             }
         }
 
-        private void setOwnStatsToButtons(List<UIElement> skills)//buttons are added within a list so isnt ordered by default
+        private void SetOwnStatsToButtons(List<UIElement> skills)//buttons are added within a list so isnt ordered by default
         {
             for (int i = 1; i < SkillEnums.GetNumberOfSkills + 1; i++)
             {//All button for each skill

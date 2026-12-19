@@ -122,13 +122,7 @@ namespace Infinitum
           {
             if (Main.gameMenu) return;//This can be triggered by calamity first time in the world?
 
-            double experienceObtained = (double)xp * ((double)expMultiplier * moreExpMultiplier);
-            if(type == MessageType.XPFromNPCs)
-            {
-                experienceObtained *= Infinitum.instance.Difficulty.GetXPFromDifficulty;
-                CheckForBuffs();
-            }
-                
+            double experienceObtained = CalcXPFromStats(xp, type);
 
             exp += experienceObtained > 0.0 ? experienceObtained : 0;
             UpdateLevel();
@@ -140,6 +134,20 @@ namespace Infinitum
             avgXP.Add((float)experienceObtained);
             recentChanged = true;
         }
+
+        internal double CalcXPFromStats(double xp, MessageType type)
+        {
+           double experienceObtained = xp * ((double)expMultiplier * moreExpMultiplier);
+
+            if (type == MessageType.XPFromNPCs)
+            {
+                experienceObtained *= Infinitum.instance.Difficulty.GetXPFromDifficulty;
+                CheckForBuffs();
+            }
+
+            return experienceObtained;
+        }
+
         private void UpdateLevel()
         {
             if (exp < ExpToLevel) return;
@@ -264,6 +272,7 @@ namespace Infinitum
 
                 skillsSets.Add(setSelected, new Skill[SkillEnums.GetNumberOfSkills]);
 
+                //TODO iterate programatically
                 skill = skillSet.GetCompound(typeof(Defense).ToString());
                 Skills[(int)SkillEnums.SkillOrder.Defense] = new Defense(skill.GetInt("level"));
                 Skills[(int)SkillEnums.SkillOrder.Defense].AutomaticMode = skill.GetBool("automaticMode");
@@ -628,6 +637,25 @@ namespace Infinitum
 
             ((InfinitumBuff)BuffLoader.GetBuff(ModContent.BuffType<InfinitumBuff>())).UpdateFromKill(player);          
             
+        }
+
+        public string GetCalcXPDescription(float xp, MessageType type)
+        {
+            double experienceObtained = xp * ((double)expMultiplier * moreExpMultiplier);
+
+            if (type == MessageType.XPFromNPCs)
+            {
+                experienceObtained *= Infinitum.instance.Difficulty.GetXPFromDifficulty;
+            }
+
+            return $"""
+            [c/FFD700:Base XP:] {xp:n1}
+            [c/87CEFA:Player Multiplier:] {expMultiplier:n1}X
+            [c/98FB98:Bonus Multiplier:] {moreExpMultiplier:n1}X
+            [c/DDA0DD:Difficulty Multiplier:] {Infinitum.instance.Difficulty.GetXPFromDifficulty:n1}X
+            [c/FFA500:Total Multiplier:] {(expMultiplier * moreExpMultiplier) * Infinitum.instance.Difficulty.GetXPFromDifficulty:n1}X
+            [c/0000FF:Total XP:] {experienceObtained:n1}
+            """;
         }
     }
 

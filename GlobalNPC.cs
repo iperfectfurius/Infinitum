@@ -1,17 +1,11 @@
-using Terraria;
-using Terraria.Chat;
-using Terraria.ModLoader;
-using Infinitum.Items;
-using Terraria.GameContent.ItemDropRules;
-using Terraria.Localization;
-using Microsoft.Xna.Framework;
-using Terraria.ID;
-using Terraria.DataStructures;
-using Terraria.GameContent.Bestiary;
-using System.Threading.Tasks;
-using System.Collections.Generic;
 using Infinitum.Buffs;
+using Infinitum.Items;
 using Infinitum.Items.Ores;
+using Infinitum.UI.NPCElements;
+using System.Collections.Generic;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
 
 namespace Infinitum
 {
@@ -20,12 +14,12 @@ namespace Infinitum
         private static Mod myMod = Infinitum.myMod;
         private static int LastSpawnRate = 0;
         //TODO Rework xp scalate
-        private float GetDefense(int defense) => defense > 120 ? 120 : defense;
-        private float GetXpFromNPC(NPC target) => ((GetDefense(target.defense) * 0.025f) + 0.5f) * (float)(target.lifeMax / 5.5);
+        private static float GetDefense(int defense) => defense > 120 ? 120 : defense;
+        internal static float GetXpFromNPC(NPC target) => ((GetDefense(target.defense) * 0.025f) + 0.5f) * (float)(target.lifeMax / 5.5);
 
         public override void OnKill(NPC npc)
         {
-            if(npc.friendly) return;
+            if (npc.friendly) return;
             Infinitum.instance.Difficulty.CheckBossPlaythrough(npc);
 
             float xp = GetXpFromNPC(npc);
@@ -42,10 +36,12 @@ namespace Infinitum
                 addXpToPlayer(xp);
             }
         }
+
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
             base.ModifyNPCLoot(npc, npcLoot);
         }
+
         public override void ModifyGlobalLoot(GlobalLoot globalLoot)
         {
             List<IItemDropRule> items = new List<IItemDropRule>();
@@ -59,24 +55,27 @@ namespace Infinitum
             items.Add(new ItemDropWithConditionRule(ModContent.ItemType<SanjacobosOre>(), SanjacobosOre.ChanceFromNPCs, 1, 5, new Conditions.DownedPlantera()));
             items.ForEach(e => globalLoot.Add(e));
         }
+
         private void addXpToPlayer(float xp)
         {
-            Infinitum.instance.AddXPToPlayer(xp,MessageType.XPFromNPCs);
+            Infinitum.instance.AddXPToPlayer(xp, MessageType.XPFromNPCs);
         }
+
         public override void SetDefaults(NPC npc)
         {
             if (npc.friendly || npc.CountsAsACritter) return;
             npc.life += (int)(npc.life * Infinitum.instance.Difficulty.Hp);
             npc.lifeMax += (int)(npc.lifeMax * Infinitum.instance.Difficulty.Hp);
             npc.damage += (int)(npc.damage * Infinitum.instance.Difficulty.Damage);
-            npc.defense += (int)(npc.defense * Infinitum.instance.Difficulty.Defense);            
+            npc.defense += (int)(npc.defense * Infinitum.instance.Difficulty.Defense);
         }
+
         public override void ModifyShop(NPCShop shop)
         {
             if (shop.NpcType == NPCID.Merchant)
             {
-                shop.Add(new Item(ModContent.ItemType<MultiplierStar>()) { shopCustomPrice = Item.buyPrice(platinum:2)});
-                
+                shop.Add(new Item(ModContent.ItemType<MultiplierStar>()) { shopCustomPrice = Item.buyPrice(platinum: 2) });
+
                 //shop.item[nextSlot].SetDefaults(ModContent.ItemType<MultiplierStar>());
                 //shop.item[nextSlot].value = 0;
                 //shop.item[nextSlot].shopCustomPrice = Item.sellPrice(platinum: 2);
@@ -85,12 +84,19 @@ namespace Infinitum
             }
             //base.SetupShop(type, shop, ref nextSlot);
         }
+
         public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
         {
             if (!player.HasBuff<InfinitumBuff>()) return;
 
-                spawnRate = (int)(spawnRate * 0.65);
-                maxSpawns = (int)((float)maxSpawns * 10.0f);
+            spawnRate = (int)(spawnRate * 0.65);
+            maxSpawns = (int)((float)maxSpawns * 10.0f);
+        }
+
+        public override void SetBestiary(NPC npc, BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        {
+            bestiaryEntry.Info.Add(new NPCExperienceBestiaryInfoElement(GetXpFromNPC(npc)));
+
         }
     }
 }

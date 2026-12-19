@@ -1,11 +1,4 @@
-﻿using rail;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Infinitum.UI
+﻿namespace Infinitum.UI
 {
     public class UIElementsEnum
     {
@@ -23,5 +16,14 @@ namespace Infinitum.UI
             DeleteSet
         }
 
+        public enum StatsOrder : ushort
+        {
+            Level,
+            Exp,
+            ExpMultiplier,
+            TotalLevel,
+            TotalKills,
+            AverageXP
+        }
     }
 }
