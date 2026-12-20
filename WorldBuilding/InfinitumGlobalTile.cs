@@ -26,17 +26,30 @@ namespace Infinitum.WorldBuilding
             return BannedTiles.Add(new Point16(i, j));
         }
 
+        private void AddBannedTileAndSync(int i, int j)
+        {
+            if (!AddBannedTile(i, j))
+                return;
+
+            if (Main.netMode != NetmodeID.MultiplayerClient && Main.netMode != NetmodeID.Server)
+                return;
+
+            myPacket = myMod.GetPacket();
+            myPacket.Write((byte)MessageType.PlacedTile);
+            myPacket.Write(i);
+            myPacket.Write(j);
+            myPacket.Send();
+        }
+
         public override void Drop(int i, int j, int type)
         {
 
             float xp = 0;
             Point16 pos = new(i, j);
 
-            if (BannedTiles.Contains(pos))
-            {
-                BannedTiles.Remove(pos);
+            if (BannedTiles.Remove(pos))
                 return;
-            }
+
             //Mod content
             var tile = TileLoader.GetTile(type);
             if (tile != null)
@@ -293,25 +306,13 @@ namespace Infinitum.WorldBuilding
 
             //TODO Check for multitile blocks
             if (IsOre(item.createTile))
-            {
-                bool added = AddBannedTile(i, j);
-                if (Main.netMode == NetmodeID.MultiplayerClient)
-                {
-                    myPacket = myMod.GetPacket();
-                    myPacket.Write((byte)MessageType.PlacedTile);
-                    myPacket.Write(i);
-                    myPacket.Write(j);
-                    myPacket.Send();
-                }
-                else if (Main.netMode == NetmodeID.Server && added)
-                {
-                    myPacket = myMod.GetPacket();
-                    myPacket.Write((byte)MessageType.PlacedTile);
-                    myPacket.Write(i);
-                    myPacket.Write(j);
-                    myPacket.Send();
-                }
-            }
+                AddBannedTileAndSync(i, j);
+        }
+
+        public override void ReplaceTile(int i, int j, int type, int targetType, int targetStyle)
+        {
+            if (IsOre(targetType))
+                AddBannedTileAndSync(i, j);
         }
 
         public override void KillTile(int i, int j, int type, ref bool fail, ref bool effectOnly, ref bool noItem)
