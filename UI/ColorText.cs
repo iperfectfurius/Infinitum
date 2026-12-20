@@ -1,14 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Infinitum.UI
+﻿namespace Infinitum.UI
 {
     internal class ColorText
     {
-        public const string Pink = "c/ff1493:"; 
+        public const string Pink = "c/ff1493:";
         public const string Blue = "c/0070FF:";
 
         public static string SetTextColor(string text, string color)

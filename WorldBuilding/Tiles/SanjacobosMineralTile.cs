@@ -2,10 +2,8 @@
 using Infinitum.Items;
 using Infinitum.Items.Ores;
 using Microsoft.Xna.Framework;
-using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.ObjectData;
 
 namespace Infinitum.WorldBuilding.Tiles
@@ -16,7 +14,7 @@ namespace Infinitum.WorldBuilding.Tiles
         private const int expStarChance = 2000;
         public const string TileName = "SanjacobosMineralTile";
 
-        
+
         public override void SetStaticDefaults()
         {
             this.MinPick = 35;
@@ -29,15 +27,15 @@ namespace Infinitum.WorldBuilding.Tiles
             TileID.Sets.Ore[Type] = true;
             Main.tileSpelunker[Type] = true;
             Main.tileOreFinderPriority[Type] = 100;
-            AddMapEntry(new Color(200, 200, 200),this.GetLocalization("SanjacobosTile"));
+            AddMapEntry(new Color(200, 200, 200), this.GetLocalization("SanjacobosTile"));
             TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
             TileObjectData.addTile(Type);
             HitSound = SoundID.Tink;
             RegisterItemDrop(ModContent.ItemType<SanjacobosOre>(), -1);
-        }       
+        }
         public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
         {
-            
+
             base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
         }
 
