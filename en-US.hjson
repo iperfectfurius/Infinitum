@@ -32,7 +32,7 @@ Mods: {
 				Tooltip:
 					'''
 					Change current difficulty for this map
-					Currently difficulty: Normal
+					Setted Difficulty: {0}
 					'''
 			}
 

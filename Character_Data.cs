@@ -652,8 +652,8 @@ namespace Infinitum
             [c/FFD700:Base XP:] {xp:n1}
             [c/87CEFA:Player Multiplier:] {expMultiplier:n1}X
             [c/98FB98:Bonus Multiplier:] {moreExpMultiplier:n1}X
-            [c/DDA0DD:Difficulty Multiplier:] {Infinitum.instance.Difficulty.GetXPFromDifficulty:n1}X
-            [c/FFA500:Total Multiplier:] {(expMultiplier * moreExpMultiplier) * Infinitum.instance.Difficulty.GetXPFromDifficulty:n1}X
+            [c/DDA0DD:Difficulty Multiplier:] {Infinitum.instance.Difficulty.GetXPFromDifficulty:n2}X
+            [c/FFA500:Total Multiplier:] {(expMultiplier * moreExpMultiplier) * Infinitum.instance.Difficulty.GetXPFromDifficulty:n2}X
             [c/0000FF:Total XP:] {experienceObtained:n1}
             """;
         }

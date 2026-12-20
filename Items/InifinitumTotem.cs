@@ -1,21 +1,17 @@
-﻿using Infinitum.Buffs;
-using Infinitum.Commands;
-using Infinitum.Items.Ores;
-using Microsoft.Xna.Framework;
-using Terraria;
-using Terraria.Audio;
-using Terraria.Chat;
+﻿using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.UI.Chat;
 
 namespace Infinitum.Items
 {
     internal class InfinitumTotem : ModItem
     {
+        private static string currentDifficultyText = string.Empty;
 
         public override void SetStaticDefaults()
-        {}
+        {
+            UpdateDifficultyText();
+        }
         public override void SetDefaults()
         {
             Item.maxStack = 1;
@@ -31,14 +27,34 @@ namespace Infinitum.Items
             Item.useTurn = false;
 
         }
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips)
+        {
+            foreach (TooltipLine line in tooltips)
+            {
+                if (line.Text.Contains("Setted Difficulty", StringComparison.Ordinal))
+                {
+                    line.Text = this.GetLocalization("Tooltip").Format(currentDifficultyText).Split('\n')[1];
+                    break;
+                }
+            }
+        }
+
+        internal static void UpdateDifficultyText()
+        {
+            currentDifficultyText = Infinitum.instance.Difficulty?.DifficultySetted.ToString();
+        }
+
         public override bool? CanAutoReuseItem(Player player)
         {
             return false;
         }
         public override bool? UseItem(Player player)
         {
-            if(Main.netMode == NetmodeID.Server || Main.netMode == NetmodeID.SinglePlayer)
-                Main.ExecuteCommand("/difficulty increase",new InifnitumCommandCaller());
+            if (Main.netMode == NetmodeID.Server || Main.netMode == NetmodeID.SinglePlayer)
+                Main.ExecuteCommand("/difficulty increase", new InifnitumCommandCaller());
+
+            UpdateDifficultyText();
             return true;
         }
 
@@ -47,14 +63,14 @@ namespace Infinitum.Items
             Recipe recipe = CreateRecipe();
             recipe.Register();
 
-            base.AddRecipes();         
+            base.AddRecipes();
         }
-        
+
         public class InifnitumCommandCaller : CommandCaller
         {
             public CommandType CommandType => CommandType.World;
 
-            public Player Player => Main.player[Main.myPlayer];
+            public Player Player => Main.LocalPlayer;
 
             public void Reply(string text, Color color = default)
             {

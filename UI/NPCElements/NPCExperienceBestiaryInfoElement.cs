@@ -53,13 +53,13 @@ namespace Infinitum.UI.NPCElements
         {
             if (element.IsMouseHovering)
             {
-                const int offsetX = 100;
+
                 Main.instance.MouseText(
                     InfinitumPlayer.GetCalcXPDescription(_xp, MessageType.XPFromNPCs),
                     0,
                     0,
-                    Main.mouseX + 4 + offsetX,
-                    Main.mouseY + 4,
+                    Main.mouseX + 4 + 100,
+                    Main.mouseY + 4 - 100,
                     Main.screenWidth,
                     Main.screenHeight);
             }

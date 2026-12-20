@@ -122,6 +122,7 @@ namespace Infinitum
             else
                 Infinitum.instance.Difficulty.ChangeDifficulty(Difficulties.Normal);
 
+            InfinitumTotem.UpdateDifficultyText();
             base.LoadWorldData(tag);
         }
         public override void SaveWorldData(TagCompound tag)

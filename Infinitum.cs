@@ -78,6 +78,7 @@ namespace Infinitum
                     Difficulty.Speed = reader.ReadSingle();
                     Difficulty.Defense = reader.ReadSingle();
                     Difficulty.Damage = reader.ReadSingle();                   
+                    Items.InfinitumTotem.UpdateDifficultyText();
                     break;
                 case MessageType.GetDifficultySettings:
                     if(Main.netMode == NetmodeID.Server)

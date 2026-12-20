@@ -143,12 +143,13 @@ namespace Infinitum.WorldChanges
             {
                 SetDefaults();
             }
+
         }
         public void ChangeDifficulty(Difficulties difficulty)
         {
             //TODO: Get scalation step saved.
             DifficultySetted = difficulty;
-
+            
             switch (BestBossTypeBeated)
             {
                 case Boss.BossType.PreHardMode:
@@ -164,13 +165,16 @@ namespace Infinitum.WorldChanges
                     ChangeMonsterStats(EscalationStep.PostGolem);
                     break;
             }
-            SendNewStatsToAllPlayers();
+            SendNewStatsToAllPlayers();    
         }
+
         public void ChangeStepAndDifficulty(Difficulties difficulty, Boss.BossType progress)
         {
             BestBossTypeBeated = progress;
             ChangeDifficulty(difficulty);
+            Items.InfinitumTotem.UpdateDifficultyText();
         }
+
         private void ChangeMonsterStats(EscalationStep step)
         {
             //TODO diffsettings part 3
