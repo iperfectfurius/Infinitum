@@ -54,6 +54,7 @@ namespace Infinitum.UI
 
 			_uiText = new UIText("");
 			_uiText.VAlign = _uiText.HAlign = 0.5f;
+			_uiText.IgnoresMouseInteraction = true;
 			_uiPanel.Append(_uiText);
 
 			_uiPanel.OnLeftClick += _clickAction;
