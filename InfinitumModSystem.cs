@@ -1,6 +1,7 @@
 ﻿using Infinitum.Items;
 using Infinitum.Items.Ores;
 using Infinitum.UI;
+using Infinitum.WorldBuilding;
 using Infinitum.WorldBuilding.Tiles;
 using Infinitum.WorldChanges;
 using Microsoft.Xna.Framework;
@@ -12,6 +13,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
 using Terraria.IO;
@@ -107,7 +109,6 @@ namespace Infinitum
         }
         public override void OnWorldLoad()
         {
-            base.OnWorldLoad();
             if (Main.netMode == NetmodeID.MultiplayerClient)
             {
                 myPacket = ModLoader.GetMod("Infinitum").GetPacket();
@@ -123,19 +124,35 @@ namespace Infinitum
                 Infinitum.instance.Difficulty.ChangeDifficulty(Difficulties.Normal);
 
             InfinitumTotem.UpdateDifficultyText();
+
+            if (tag.GetCompound("Misc").Count != 0)
+            {
+                InfinitumGlobalTile.BannedTiles.Clear();
+                foreach (var tile in tag.GetCompound("Misc").GetList<Point16>("BannedTiles"))
+                {
+                    InfinitumGlobalTile.BannedTiles.Add(tile);
+                }
+            }
             base.LoadWorldData(tag);
         }
         public override void SaveWorldData(TagCompound tag)
         {
-            TagCompound bossData = new();
-            TagCompound adaptativeDifficulty = new()
+            TagCompound misc = new()
+            {
+                { "BannedTiles", InfinitumGlobalTile.BannedTiles.ToList() }
+            };
+            tag.Add("Misc", misc);
+
+            TagCompound wordlData = new()
             {
                 { "Difficulty", (byte)Infinitum.instance.Difficulty.DifficultySetted },
                 { "LastStepBossBeated", (byte)Infinitum.instance.Difficulty.BestBossTypeBeated },
+                
 
                 { "Version", AdaptativeDifficulty.version }
             };
-            tag.Add("AdapatativeDifficulty", adaptativeDifficulty);
+
+            tag.Add("AdapatativeDifficulty", wordlData);
 
             Infinitum.instance.Difficulty.SetDefaults();
             base.SaveWorldData(tag);
@@ -171,6 +188,11 @@ namespace Infinitum
         public void HideMyUI()
         {
             customUI?.SetState(null);
+        }
+
+        public override void OnWorldUnload()
+        {
+            InfinitumGlobalTile.BannedTiles.Clear();
         }
 
     }

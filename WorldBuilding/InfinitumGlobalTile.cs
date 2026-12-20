@@ -18,7 +18,7 @@ namespace Infinitum.WorldBuilding
         private Task timer;
         private bool notUnloadedTiles = true;
         private readonly int[] BlockCountedAsORe = new int[] { 63, 64, 65, 66, 67, 68, 262, 263, 264, 265, 266, 267, 408 };
-        internal static readonly HashSet<Point16> BannedTiles = new();
+        internal static readonly HashSet<Point16> BannedTiles = [];
         private ModPacket myPacket;
 
         internal static bool AddBannedTile(int i, int j)
@@ -290,6 +290,7 @@ namespace Infinitum.WorldBuilding
         public override void PlaceInWorld(int i, int j, int type, Item item)
         {
             base.PlaceInWorld(i, j, type, item);
+
             //TODO Check for multitile blocks
             if (IsOre(item.createTile))
             {
@@ -311,8 +312,8 @@ namespace Infinitum.WorldBuilding
                     myPacket.Send();
                 }
             }
-
         }
+
         public override void KillTile(int i, int j, int type, ref bool fail, ref bool effectOnly, ref bool noItem)
         {
             base.KillTile(i, j, type, ref fail, ref effectOnly, ref noItem);
