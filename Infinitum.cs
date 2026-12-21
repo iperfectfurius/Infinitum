@@ -7,6 +7,7 @@ using Terraria.Localization;
 using Terraria.Chat;
 using Microsoft.Xna.Framework;
 using Infinitum.WorldChanges;
+using Infinitum.WorldBuilding;
 using log4net.Util;
 
 namespace Infinitum
@@ -19,7 +20,8 @@ namespace Infinitum
         XPFromLifeSkill,
         XPFromMining,
         UpdateStats,
-        GetDifficultySettings
+        GetDifficultySettings,
+        PlacedTile
     }
     public class Infinitum : Mod
     {
@@ -78,6 +80,7 @@ namespace Infinitum
                     Difficulty.Speed = reader.ReadSingle();
                     Difficulty.Defense = reader.ReadSingle();
                     Difficulty.Damage = reader.ReadSingle();                   
+                    Items.InfinitumTotem.UpdateDifficultyText();
                     break;
                 case MessageType.GetDifficultySettings:
                     if(Main.netMode == NetmodeID.Server)
@@ -92,6 +95,24 @@ namespace Infinitum
                         myPacket.Send(whoAmI);
                     }
                     break;
+                case MessageType.PlacedTile:
+                {
+                    int i = reader.ReadInt32();
+                    int j = reader.ReadInt32();
+                    if (!WorldGen.InWorld(i, j))
+                        break;
+
+                    bool added = InfinitumGlobalTile.AddBannedTile(i, j);
+                    if (Main.netMode == NetmodeID.Server && added)
+                    {
+                        myPacket = myMod.GetPacket();
+                        myPacket.Write((byte)MessageType.PlacedTile);
+                        myPacket.Write(i);
+                        myPacket.Write(j);
+                        myPacket.Send();
+                    }
+                    break;
+                }
             }
 
             base.HandlePacket(reader, whoAmI);

@@ -3,22 +3,16 @@ using Infinitum.Items;
 using Infinitum.Skills;
 using Infinitum.UI;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Threading.Tasks;
-using Terraria;
 using Terraria.Audio;
 using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader.Exceptions;
 using Terraria.ModLoader.IO;
-using Terraria.WorldBuilding;
 
 namespace Infinitum
 {
@@ -70,7 +64,7 @@ namespace Infinitum
 
         internal Skill[]? Skills { get => skillsSets[setSelected]; set => skillsSets[setSelected] = value; }
         public string SetSelected { get => setSelected; set => setSelected = value; }
-        public int SetCount { get => skillsSets.Count; }      
+        public int SetCount { get => skillsSets.Count; }
         public float? GetXpFromDifficulty => Infinitum.instance.Difficulty.GetXPFromDifficulty;
         public Tuple<float, float> GetTotalXpMultiplier => Tuple.Create(expMultiplier * moreExpMultiplier, (float)((expMultiplier * moreExpMultiplier) * GetXpFromDifficulty) - (expMultiplier * moreExpMultiplier));
 
@@ -119,7 +113,7 @@ namespace Infinitum
             base.Load();
         }
         public void AddXp(float xp, MessageType type)
-          {
+        {
             if (Main.gameMenu) return;//This can be triggered by calamity first time in the world?
 
             double experienceObtained = CalcXPFromStats(xp, type);
@@ -137,7 +131,7 @@ namespace Infinitum
 
         internal double CalcXPFromStats(double xp, MessageType type)
         {
-           double experienceObtained = xp * ((double)expMultiplier * moreExpMultiplier);
+            double experienceObtained = xp * ((double)expMultiplier * moreExpMultiplier);
 
             if (type == MessageType.XPFromNPCs)
             {
@@ -449,7 +443,7 @@ namespace Infinitum
 
         public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
         {
-             dynamic hit = new { damage = proj.damage, defense = target.defense };
+            dynamic hit = new { damage = proj.damage, defense = target.defense };
 
             if (activate && target.netID != 488)
                 Skills[(int)SkillEnums.SkillOrder.LifeSteal].ApplyStatToPlayer(hit);
@@ -607,7 +601,7 @@ namespace Infinitum
             float xp = (((rarity * 5) + 1) * 3.5f + (fish.value / 250)) * fish.stack;
 
             if (Main.netMode == NetmodeID.SinglePlayer)
-                AddXp(xp,MessageType.XPFromOtherSources);
+                AddXp(xp, MessageType.XPFromOtherSources);
             else if (Main.netMode == NetmodeID.MultiplayerClient)
             {
                 //mirar
@@ -635,8 +629,8 @@ namespace Infinitum
             if (!player.HasBuff<InfinitumBuff>()) return;
 
 
-            ((InfinitumBuff)BuffLoader.GetBuff(ModContent.BuffType<InfinitumBuff>())).UpdateFromKill(player);          
-            
+            ((InfinitumBuff)BuffLoader.GetBuff(ModContent.BuffType<InfinitumBuff>())).UpdateFromKill(player);
+
         }
 
         public string GetCalcXPDescription(float xp, MessageType type)
@@ -652,8 +646,8 @@ namespace Infinitum
             [c/FFD700:Base XP:] {xp:n1}
             [c/87CEFA:Player Multiplier:] {expMultiplier:n1}X
             [c/98FB98:Bonus Multiplier:] {moreExpMultiplier:n1}X
-            [c/DDA0DD:Difficulty Multiplier:] {Infinitum.instance.Difficulty.GetXPFromDifficulty:n1}X
-            [c/FFA500:Total Multiplier:] {(expMultiplier * moreExpMultiplier) * Infinitum.instance.Difficulty.GetXPFromDifficulty:n1}X
+            [c/DDA0DD:Difficulty Multiplier:] {Infinitum.instance.Difficulty.GetXPFromDifficulty:n2}X
+            [c/FFA500:Total Multiplier:] {(expMultiplier * moreExpMultiplier) * Infinitum.instance.Difficulty.GetXPFromDifficulty:n2}X
             [c/0000FF:Total XP:] {experienceObtained:n1}
             """;
         }

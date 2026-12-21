@@ -44,16 +44,19 @@ namespace Infinitum.UI
 		
 		public override void OnInitialize()
 		{
-			_uiPanel = new UIPanel(); 
-			_uiPanel.Width = StyleDimension.Fill; 
-			_uiPanel.Height = StyleDimension.Fill;
-			_uiPanel.BackgroundColor = color;
+            _uiPanel = new UIPanel
+            {
+                Width = StyleDimension.Fill,
+                Height = StyleDimension.Fill,
+                BackgroundColor = color
+            };
             _uiPanel.OnMouseOver += _uiPanel_OnMouseOver;
             _uiPanel.OnMouseOut += _uiPanel_OnMouseOut;
 			Append(_uiPanel);
 
 			_uiText = new UIText("");
 			_uiText.VAlign = _uiText.HAlign = 0.5f;
+			_uiText.IgnoresMouseInteraction = true;
 			_uiPanel.Append(_uiText);
 
 			_uiPanel.OnLeftClick += _clickAction;

@@ -19,8 +19,11 @@ namespace Infinitum.UI
         public DragableUIPanel InfinitumPanel;
         public bool Visible;
         public Character_Data stats = null;
-        private const float maxWidth = 660f;
-        private const float maxHeigth = 222f;
+        private const float maxWidth = 460f;
+        private const float statsPanelHeight = 230f;
+        private const float skillsPanelHeight = 260f;
+        private const float panelGap = 8f;
+        private const float maxHeigth = statsPanelHeight + panelGap + skillsPanelHeight;
         private UIButton reset;
         private UIButton activateStatsButton;
         private UIButton numbers;
@@ -132,7 +135,7 @@ namespace Infinitum.UI
             marginLeft = 0;
 
             skillsElementsPanel.Width.Set(maxWidth - 25, 0);
-            skillsElementsPanel.Height.Set(maxHeigth, 0);
+            skillsElementsPanel.Height.Set(skillsPanelHeight, 0);
 
             UIText costText = new UIText("Cost");
             costText.Top.Set(marginTop - 20, 0f);
@@ -234,11 +237,10 @@ namespace Infinitum.UI
             InfinitumPanel.Append(numbers);
 
             UIPanel skillsPanel = new();
-            const int SKILL_WIDTH_PANEL = 410;
-            skillsPanel.Top.Set(0f, 0f);
-            skillsPanel.Left.Set(maxWidth - SKILL_WIDTH_PANEL, 0f);
-            skillsPanel.Height.Set(maxHeigth, 0f);
-            skillsPanel.Width.Set(SKILL_WIDTH_PANEL, 0f);
+            skillsPanel.Top.Set(statsPanelHeight + panelGap, 0f);
+            skillsPanel.Left.Set(0f, 0f);
+            skillsPanel.Height.Set(skillsPanelHeight, 0f);
+            skillsPanel.Width.Set(maxWidth, 0f);
             skillsPanel.PaddingRight = 0f;
             skillsPanel.OverflowHidden = true;
 
@@ -353,7 +355,7 @@ namespace Infinitum.UI
 
             statsTexts[(int)UIElementsEnum.StatsOrder.Level].SetText("Level: " + stats.Level);
             statsTexts[(int)UIElementsEnum.StatsOrder.Exp].SetText($"Exp: {stats.Exp.ToString("n0")}/{stats.ExpToLevel} ({((float)stats.Exp / stats.ExpToLevel) * 100:n1}%)");
-            statsTexts[(int)UIElementsEnum.StatsOrder.ExpMultiplier].SetText($"XP Multiplier: {(xpMultiplier * 100):n1}% +({multiplierFromDiff * 100:n1}%)");
+            statsTexts[(int)UIElementsEnum.StatsOrder.ExpMultiplier].SetText($"[c/FFA500:XP Multiplier]: [c/87CEFA:{(xpMultiplier * 100):n1}%] + [c/DDA0DD:Difficulty ({multiplierFromDiff * 100:n1}%)]");
             statsTexts[(int)UIElementsEnum.StatsOrder.TotalLevel].SetText($"Total Level: {stats.TotalLevel}");
             statsTexts[(int)UIElementsEnum.StatsOrder.TotalKills].SetText("Total Kills: " + stats.TotalNpcsKilled);
             statsTexts[(int)UIElementsEnum.StatsOrder.AverageXP].SetText($"Average XP: {stats.getAvgXP():n2}");

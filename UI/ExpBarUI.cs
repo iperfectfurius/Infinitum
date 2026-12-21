@@ -10,7 +10,7 @@ namespace Infinitum.UI
         public static ExpBarUI Instance;
         public static Vector2 DefaultPos = new(Main.screenWidth - maxWidth - 50, 71);
         public DragableUIPanel bar;
-        public UIPanel ExpBar;
+        public UIXPBar ExpBar;
         public UIText level;
         public Character_Data stats = null;
         private const float maxWidth = 245f;
@@ -63,13 +63,11 @@ namespace Infinitum.UI
 
         private void AddUIElementsToPanel()
         {
-            ExpBar = new UIPanel();
-            ExpBar.Width.Set(5, 0f);
+            ExpBar = new UIXPBar();
+            ExpBar.Width.Set(maxWidth, 0f);
             ExpBar.Height.Set(maxHeigth - 1, 0f);
 
             ExpBar.SetPadding(0);
-            ExpBar.BackgroundColor = Color.Lime * 0.6f;
-            ExpBar.BorderColor = new Color(0, 0, 0, 0);
 
             level = new UIText("0", 0.8f);
             level.Left.Set(0, 0);
@@ -104,7 +102,7 @@ namespace Infinitum.UI
         {
             float percentExp = (float)stats.Exp / stats.ExpToLevel;
 
-            ExpBar.Width.Set(((percentExp * maxWidth) / 100) * 100, 0);
+            ExpBar.Progress = percentExp;
             level.SetText($"LV {stats.Level}  ({(percentExp * 100):n1}%)");
             RecalculateChildren();
         }

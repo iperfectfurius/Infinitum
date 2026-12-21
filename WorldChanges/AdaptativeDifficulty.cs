@@ -1,9 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
-using System;
 using System.Collections.Generic;
-using System.Security.Permissions;
 using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace Infinitum.WorldChanges
@@ -49,7 +46,7 @@ namespace Infinitum.WorldChanges
         internal List<Boss> Bosses { get => bosses; set => bosses = value; }
         public string GetCurrentStatsFromMonsters => $"HP: {(int)(hp * 100)}%, Damage: {(int)(damage * 100):n1}%, Defense: {(int)(defense * 100)}%. {GetStep}";
         public float GetXPFromDifficulty => DifficultyXP[(int)difficultySetted];
-        public void SendMessageToPlayers(string message,Color color) => Infinitum.instance.GameMessage(message,color);
+        public void SendMessageToPlayers(string message, Color color) => Infinitum.instance.GameMessage(message, color);
 
 
         public bool IsBossDefeated(int id) => bosses.Exists(e => e.Id == id && e.Defeated);
@@ -143,6 +140,7 @@ namespace Infinitum.WorldChanges
             {
                 SetDefaults();
             }
+
         }
         public void ChangeDifficulty(Difficulties difficulty)
         {
@@ -166,11 +164,14 @@ namespace Infinitum.WorldChanges
             }
             SendNewStatsToAllPlayers();
         }
+
         public void ChangeStepAndDifficulty(Difficulties difficulty, Boss.BossType progress)
         {
             BestBossTypeBeated = progress;
             ChangeDifficulty(difficulty);
+            Items.InfinitumTotem.UpdateDifficultyText();
         }
+
         private void ChangeMonsterStats(EscalationStep step)
         {
             //TODO diffsettings part 3
@@ -200,7 +201,7 @@ namespace Infinitum.WorldChanges
                     ChangeMonsterStats(EscalationStep.HardMode);
 
                     SendNewStatsToAllPlayers();
-                    SendMessageToPlayers("Difficulty has increased!\n" + GetCurrentStatsFromMonsters,Color.Red);
+                    SendMessageToPlayers("Difficulty has increased!\n" + GetCurrentStatsFromMonsters, Color.Red);
 
                     break;
                 case (int)Boss.BossesIds.Plantera:
@@ -258,6 +259,6 @@ namespace Infinitum.WorldChanges
         {
 
         }
-        
+
     }
 }
