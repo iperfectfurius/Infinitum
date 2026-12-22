@@ -25,7 +25,7 @@ namespace Infinitum.Skills
         }
         public override void ApplyStatToPlayer()
         {
-            player.maxMinions = player.maxMinions + (int)EffectBuff;
+            Player.maxMinions = Player.maxMinions + (int)EffectBuff;
         }
 
         public override string GetStatText()

@@ -24,7 +24,7 @@ namespace Infinitum.Skills
         }
         public override void ApplyStatToPlayer()
         {
-            player.GetArmorPenetration(DamageClass.Generic) = player.GetArmorPenetration(DamageClass.Generic) + EffectBuff; 
+            Player.GetArmorPenetration(DamageClass.Generic) = Player.GetArmorPenetration(DamageClass.Generic) + EffectBuff; 
         }
         public override string GetStatText()
         {
