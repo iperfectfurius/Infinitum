@@ -12,7 +12,7 @@ namespace Infinitum.UI
         public DragableUIPanel bar;
         public UIXPBar ExpBar;
         public UIText level;
-        public Character_Data stats = null;
+        public CharacterData stats = null;
         private const float maxWidth = 245f;
         private const float maxHeigth = 12f;
         private bool Visible = true;

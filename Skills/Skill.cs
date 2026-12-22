@@ -70,7 +70,7 @@ namespace Infinitum.Skills
             //while here?
             if (skills[skillId].ApplyStat(SkillEnums.Actions.LevelUp, ref levels))
             {
-                player.GetModPlayer<Character_Data>().showDamageText(0, $"{skills[skillId].displayName} {skills[skillId].GetStatText()}", Color.Purple, 120, true, false);
+                player.GetModPlayer<CharacterData>().showDamageText(0, $"{skills[skillId].displayName} {skills[skillId].GetStatText()}", Color.Purple, 120, true, false);
 
                 return true;
             }

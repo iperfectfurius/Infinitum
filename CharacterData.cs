@@ -18,7 +18,7 @@ namespace Infinitum
 {
     //TODO: Use name for sets not numbers
     //TODO: Check automatic skills when change set
-    public class Character_Data : ModPlayer
+    public class CharacterData : ModPlayer
     {
         private Player player = Main.CurrentPlayer;
         private static Mod myMod = ModLoader.GetMod("Infinitum");

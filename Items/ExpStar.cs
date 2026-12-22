@@ -46,7 +46,7 @@ namespace Infinitum.Items
 		public override bool? UseItem(Player player)
 		{
 			if (Main.netMode != NetmodeID.Server && player.whoAmI == Main.myPlayer)
-				player.GetModPlayer<Character_Data>().AddXp(Main.rand.Next(30000),MessageType.XPFromOtherSources);
+				player.GetModPlayer<CharacterData>().AddXp(Main.rand.Next(30000),MessageType.XPFromOtherSources);
 			return true;
 		}
 		public override void GrabRange(Player player, ref int grabRange)

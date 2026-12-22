@@ -56,7 +56,7 @@ namespace Infinitum.Items
         {
             if (Main.netMode != NetmodeID.Server && player.whoAmI == Main.myPlayer)
             {
-                player.GetModPlayer<Character_Data>().AddXpMultiplier(0.025f * Item.stack);
+                player.GetModPlayer<CharacterData>().AddXpMultiplier(0.025f * Item.stack);
                 SoundEngine.PlaySound(SoundID.Item129);
             }
 

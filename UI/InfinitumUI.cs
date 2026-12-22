@@ -18,7 +18,7 @@ namespace Infinitum.UI
         public static InfinitumUI Instance;
         public DragableUIPanel InfinitumPanel;
         public bool Visible;
-        public Character_Data stats = null;
+        public CharacterData stats = null;
         private const float maxWidth = 460f;
         private const float statsPanelHeight = 230f;
         private const float skillsPanelHeight = 260f;
@@ -115,7 +115,7 @@ namespace Infinitum.UI
             reset.ChangeColor(new Color(205, 61, 61));
             reset.changeOnMouse = false;
 
-            numbers = new UIButton("Disable Numbers", activateNumbers);
+            numbers = new UIButton("Disable XP Numbers", activateNumbers);
             numbers.Top.Set(marginTop + 22, 0f);
             numbers.Left.Set(marginLeft, 0f);
             numbers.Height.Set(20f, 0);

@@ -120,7 +120,7 @@ namespace Infinitum
 
         public void AddXPToPlayer(float xp,MessageType type)
         {//test myplayer
-            Main.player[Main.myPlayer].GetModPlayer<Character_Data>().AddXp(xp, type);
+            Main.player[Main.myPlayer].GetModPlayer<CharacterData>().AddXp(xp, type);
         }
 
         public void ChatMessage(string text, Color red)

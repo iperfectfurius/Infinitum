@@ -16,7 +16,7 @@ namespace Infinitum.Items
     internal class InfinitumGlobalItem : GlobalItem
     {
         public static InfinitumGlobalItem instance;
-        public static Character_Data playerDataHook;
+        public static CharacterData playerDataHook;
 
         public override void SetStaticDefaults()
         {

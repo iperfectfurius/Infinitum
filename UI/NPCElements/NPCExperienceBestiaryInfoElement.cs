@@ -8,7 +8,7 @@ namespace Infinitum.UI.NPCElements
 {
     internal class NPCExperienceBestiaryInfoElement(float xp) : IBestiaryInfoElement, ICategorizedBestiaryInfoElement, IBestiaryPrioritizedElement
     {
-        private static readonly Character_Data InfinitumPlayer = Main.LocalPlayer.GetModPlayer<Character_Data>();
+        private static readonly CharacterData InfinitumPlayer = Main.LocalPlayer.GetModPlayer<CharacterData>();
         private readonly float _xp = xp;
 
         public UIBestiaryEntryInfoPage.BestiaryInfoCategory ElementCategory => UIBestiaryEntryInfoPage.BestiaryInfoCategory.Stats;
