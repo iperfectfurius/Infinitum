@@ -1,6 +1,7 @@
 ﻿global using System;
 global using Terraria;
 global using Terraria.ModLoader;
+using Infinitum.Utils;
 using Microsoft.Xna.Framework;
 
 namespace Infinitum.Skills
@@ -8,7 +9,8 @@ namespace Infinitum.Skills
     internal abstract class Skill
     {
 
-        public static Player player;
+        public static Player Player;
+        public static CharacterData ModPlayer;
         private string name;
         private string statName;
         private string displayName;
@@ -70,7 +72,7 @@ namespace Infinitum.Skills
             //while here?
             if (skills[skillId].ApplyStat(SkillEnums.Actions.LevelUp, ref levels))
             {
-                player.GetModPlayer<Character_Data>().showDamageText(0, $"{skills[skillId].displayName} {skills[skillId].GetStatText()}", Color.Purple, 120, true, false);
+                ModPlayer.showDamageText(ModPlayer.PlayerSettings.TextsPositions.LevelUp, $"{skills[skillId].displayName} {skills[skillId].GetStatText()}", Color.Purple, 120, true, false);
 
                 return true;
             }

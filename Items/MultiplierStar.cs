@@ -38,7 +38,7 @@ namespace Infinitum.Items
 		public override bool? UseItem(Player player)
 		{
 			if(Main.netMode != NetmodeID.Server && player.whoAmI == Main.myPlayer)
-				player.GetModPlayer<Character_Data>().AddXpMultiplier(0.025f);
+				player.GetModPlayer<CharacterData>().AddXpMultiplier(0.025f);
 			
 			return true;
 		}

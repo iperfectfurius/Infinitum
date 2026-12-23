@@ -14,9 +14,9 @@ namespace Infinitum.Skills
 
         public override void ApplyStatToPlayer()
         {
-            player.GetCritChance(DamageClass.Melee) = player.GetCritChance(DamageClass.Melee) + (float)EffectBuff;
-            player.GetCritChance(DamageClass.Magic) = player.GetCritChance(DamageClass.Magic) + (float)EffectBuff;
-            player.GetCritChance(DamageClass.Ranged) = player.GetCritChance(DamageClass.Ranged) + (float)EffectBuff;
+            Player.GetCritChance(DamageClass.Melee) = Player.GetCritChance(DamageClass.Melee) + (float)EffectBuff;
+            Player.GetCritChance(DamageClass.Magic) = Player.GetCritChance(DamageClass.Magic) + (float)EffectBuff;
+            Player.GetCritChance(DamageClass.Ranged) = Player.GetCritChance(DamageClass.Ranged) + (float)EffectBuff;
             //add for mods?
         }
 

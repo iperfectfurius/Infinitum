@@ -15,7 +15,7 @@ namespace Infinitum.Skills
 
         public override void ApplyStatToPlayer()
         {
-            player.manaCost = player.manaCost - (float)EffectBuff;
+            Player.manaCost = Player.manaCost - (float)EffectBuff;
         }
 
         public override void OnInitialize()

@@ -14,7 +14,7 @@ namespace Infinitum.Skills
 
         public override void ApplyStatToPlayer()
         {
-            player.GetAttackSpeed(DamageClass.Melee) = player.GetAttackSpeed(DamageClass.Melee) + (float)EffectBuff;
+            Player.GetAttackSpeed(DamageClass.Melee) = Player.GetAttackSpeed(DamageClass.Melee) + (float)EffectBuff;
         }
 
         public override void OnInitialize()

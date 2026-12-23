@@ -24,7 +24,7 @@ namespace Infinitum.Skills
         }
         public override void ApplyStatToPlayer()
         {
-            player.statDefense = player.statDefense + (int)EffectBuff;
+            Player.statDefense = Player.statDefense + (int)EffectBuff;
         }
         public override string GetStatText()
         {

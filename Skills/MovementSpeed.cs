@@ -14,9 +14,9 @@ namespace Infinitum.Skills
 
         public override void ApplyStatToPlayer()
         {
-            player.accRunSpeed = player.accRunSpeed + (float)EffectBuff;
-            player.moveSpeed = player.moveSpeed + (float)EffectBuff;
-            player.maxRunSpeed = player.maxRunSpeed + (float)EffectBuff;
+            Player.accRunSpeed = Player.accRunSpeed + (float)EffectBuff;
+            Player.moveSpeed = Player.moveSpeed + (float)EffectBuff;
+            Player.maxRunSpeed = Player.maxRunSpeed + (float)EffectBuff;
         }
 
         public override void OnInitialize()

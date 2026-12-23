@@ -12,7 +12,7 @@
             //StacketLifeRegen += (float)EffectBuff - (int)EffectBuff;
             //if((int)StacketLifeRegen %15 == 0)
             //    Main.NewText(StacketLifeRegen);
-            player.lifeRegen = player.lifeRegen + (int)EffectBuff;
+            Player.lifeRegen = Player.lifeRegen + (int)EffectBuff;
 
             
         }

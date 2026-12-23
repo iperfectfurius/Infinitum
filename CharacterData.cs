@@ -2,6 +2,7 @@ using Infinitum.Buffs;
 using Infinitum.Items;
 using Infinitum.Skills;
 using Infinitum.UI;
+using Infinitum.Utils;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,22 +19,18 @@ namespace Infinitum
 {
     //TODO: Use name for sets not numbers
     //TODO: Check automatic skills when change set
-    public class Character_Data : ModPlayer
+    [LegacyName("Character_Data")]
+    public class CharacterData : ModPlayer
     {
         private Player player = Main.CurrentPlayer;
-        private static Mod myMod = ModLoader.GetMod("Infinitum");
+        private static readonly Mod myMod = ModLoader.GetMod("Infinitum");
         private ModPacket myPacket;
-        private UISettings playerSettings = new();
+        internal UISettings PlayerSettings = new();
         private bool recentChanged = false;
         private string lastHeldItem;
         private List<float> avgXP = new List<float>() { 0 };// TODO: avg XP base on time
         public float getAvgXP() => (float)Queryable.Average(avgXP.AsQueryable());
-        public enum CombatTextPos : int
-        {
-            Xp = 155,
-            AddedLevels = 190,
-            CurrentLevels = 50
-        };
+
         private string version = "0.84";//Use for resetting skills when new added.
         private bool messageReset = false;
         private double exp = 0;
@@ -82,27 +79,29 @@ namespace Infinitum
         public override void OnEnterWorld()
         {
             player = this.Player;
+            PlayerSettings.SetSettings();
+            
+            showDamageText(PlayerSettings.TextsPositions.CurrentLevel, $"Level {totalLevel}", CombatText.DamagedFriendlyCrit, 120, true);
 
-            playerSettings.SetSettings();
-            showDamageText((int)CombatTextPos.CurrentLevels, $"Level {totalLevel}", CombatText.DamagedFriendlyCrit, 120, true);
-
-            InfinitumUI.Instance.stats = this;
+            InfinitumUI.Instance.Stats = this;
+            InfinitumUI.Instance.SetExperienceTextPosition(PlayerSettings.TextsPositions.ExperienceText);
             ExpBarUI.Instance.stats = this;
-            Skill.player = this.Player;
+            Skill.Player = this.Player;
             InfinitumGlobalItem.playerDataHook = this;
+            Skill.ModPlayer = this;
 
             if (messageReset)
             {
-                showDamageText((int)CombatTextPos.CurrentLevels + 50, "Skills Reset!", Color.Red, 180, true);
+                showDamageText(PlayerSettings.TextsPositions.CurrentLevel, "Skills Reset!", Color.Red, 180, true);
                 ChatMessage($"New Skills Version Detected. Check Your skills has beed reset.[Infinitum v{version}]", Color.Red);
             }
 
         }
-        public void showDamageText(int yPos, string text, Color c, int duration = 60, bool dramatic = false, bool dot = false)
+        public void showDamageText(Point pos, string text, Color c, int duration = 60, bool dramatic = false, bool dot = false)
         {
             if (Main.netMode == NetmodeID.Server || !displayNumbers) return;
 
-            int i = CombatText.NewText(new Rectangle((int)player.position.X, ((int)player.position.Y + yPos), 25, 25), c, text, dramatic, dot);
+            int i = CombatText.NewText(new Rectangle((int)player.position.X + pos.X, (int)player.position.Y + pos.Y, 25, 25), c, text, dramatic, dot);
 
             if (i < 100)//haha meme (out of index???)
                 Main.combatText[i].lifeTime = duration;
@@ -120,7 +119,7 @@ namespace Infinitum
 
             exp += experienceObtained > 0.0 ? experienceObtained : 0;
             UpdateLevel();
-            showDamageText((int)CombatTextPos.Xp, $"+ {experienceObtained:n1} XP", CombatText.HealMana);
+            showDamageText(PlayerSettings.TextsPositions.ExperienceText, $"+ {experienceObtained:n1} XP", CombatText.HealMana);
             totalNpcsKilled++;
 
             if (avgXP.Count > 100)
@@ -152,8 +151,8 @@ namespace Infinitum
                 levelsUp++;
             }
 
-            showDamageText((int)CombatTextPos.AddedLevels, $"+ {levelsUp} Levels!", CombatText.DamagedFriendlyCrit);
-            showDamageText((int)CombatTextPos.CurrentLevels, $"Level {level}", CombatText.DamagedFriendlyCrit, 120, true);
+            showDamageText(PlayerSettings.TextsPositions.LevelText, $"+ {levelsUp} Levels!", CombatText.DamagedFriendlyCrit);
+            showDamageText(PlayerSettings.TextsPositions.CurrentLevel, $"Level {level}", CombatText.DamagedFriendlyCrit, 120, true);
 
             Skill.AutoLevelUpSkills(Skills, ref level);
 
@@ -173,7 +172,7 @@ namespace Infinitum
         public void AddXpMultiplier(float multiplier)
         {
             expMultiplier += multiplier;
-            showDamageText((int)CombatTextPos.Xp, $"{(expMultiplier * 100f):n2}% Multiplier!", CombatText.DamagedFriendlyCrit);
+            showDamageText(PlayerSettings.TextsPositions.ExperienceText, $"{(expMultiplier * 100f):n2}% Multiplier!", CombatText.DamagedFriendlyCrit);
             recentChanged = true;
         }
 
@@ -191,7 +190,7 @@ namespace Infinitum
                 tag.TryGet("TotalNpcsKilled", out totalNpcsKilled);
                 tag.TryGet("Activate", out activate);
 
-                playerSettings.LoadMyData(tag.Get<TagCompound>("UI"));
+                PlayerSettings.LoadMyData(tag.Get<TagCompound>("UI"));
 
                 if (tempVer != version)
                 {
@@ -246,7 +245,7 @@ namespace Infinitum
             tag.Add("CurrentSet", setSelected);
             tag.Add("SkillData", skillData);
 
-            tag.Add("UI", playerSettings.SaveMyData());
+            tag.Add("UI", PlayerSettings.SaveMyData());
         }
         private void loadSkills(TagCompound tag)
         {
@@ -485,8 +484,8 @@ namespace Infinitum
             expToLevel = BASE_EXP;
             totalNpcsKilled = 0;
 
-            showDamageText((int)CombatTextPos.CurrentLevels + 50, "Skills Reset!", Color.Red, 250, true);
-            showDamageText((int)CombatTextPos.CurrentLevels + 150, "Character Data Reset", Color.Red, 250, true);
+            showDamageText(PlayerSettings.TextsPositions.SkillReset, "Skills Reset!", Color.Red, 250, true);
+            showDamageText(PlayerSettings.TextsPositions.ResetText, "Character Data Reset", Color.Red, 250, true);
         }
         private void InitializeSkillsOfCurrentSet()
         {

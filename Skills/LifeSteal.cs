@@ -55,13 +55,13 @@
             {
                 stackedLifeSteal -= 1f;
 
-                player.HealEffect(toHeal + 1);
-                player.statLife += toHeal + 1;
+                Player.HealEffect(toHeal + 1);
+                Player.statLife += toHeal + 1;
             }
             else if (toHeal >= 1)
             {
-                player.HealEffect(toHeal);
-                player.statLife += toHeal;
+                Player.HealEffect(toHeal);
+                Player.statLife += toHeal;
             }
         }
     }

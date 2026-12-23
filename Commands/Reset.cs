@@ -19,7 +19,7 @@ namespace Infinitum.Commands
                 return;
             }
             firstTime = true;
-            Main.player[Main.myPlayer].GetModPlayer<Character_Data>().ResetAllCharacterData();
+            Main.player[Main.myPlayer].GetModPlayer<CharacterData>().ResetAllCharacterData();
         }
     }
 }

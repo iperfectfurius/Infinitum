@@ -26,7 +26,7 @@ namespace Infinitum.Skills
 
         public override void ApplyStatToPlayer()
         {
-            player.pickSpeed = player.pickSpeed - (float)EffectBuff;
+            Player.pickSpeed = Player.pickSpeed - (float)EffectBuff;
         }
     }
 }
