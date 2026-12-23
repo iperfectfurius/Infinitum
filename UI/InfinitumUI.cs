@@ -5,7 +5,9 @@ using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
+using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.UI;
 
@@ -24,9 +26,13 @@ namespace Infinitum.UI
         private const float skillsPanelHeight = 260f;
         private const float panelGap = 8f;
         private const float maxHeigth = statsPanelHeight + panelGap + skillsPanelHeight;
-        private UIButton reset;
+        private UIButton ResetButton;
         private UIButton activateStatsButton;
         private UIButton numbers;
+        private UIText experienceTextXLabel;
+        private UIText experienceTextYLabel;
+        private UINumericTextField experienceTextX;
+        private UINumericTextField experienceTextY;
         private UIButton[] SetsButtons = new UIButton[Enum.GetNames(typeof(UIElementsEnum.ButtonsSets)).Length];
         UIText[] statsTexts = new UIText[6];
         UIList skillsElementsPanel = new();
@@ -107,13 +113,13 @@ namespace Infinitum.UI
 
             marginTop += 22f;
             //refactor with 1 method?
-            reset = new UIButton("Reset Skills", restartProgress);
-            reset.Top.Set(marginTop, 0f);
-            reset.Left.Set(marginLeft, 0f);
-            reset.Height.Set(20f, 0);
-            reset.Width.Set(180, 0);
-            reset.ChangeColor(new Color(205, 61, 61));
-            reset.changeOnMouse = false;
+            ResetButton = new UIButton("Reset Skills", restartProgress);
+            ResetButton.Top.Set(marginTop, 0f);
+            ResetButton.Left.Set(marginLeft, 0f);
+            ResetButton.Height.Set(20f, 0);
+            ResetButton.Width.Set(180, 0);
+            ResetButton.ChangeColor(new Color(205, 61, 61));
+            ResetButton.changeOnMouse = false;
 
             numbers = new UIButton("Disable XP Numbers", activateNumbers);
             numbers.Top.Set(marginTop + 22, 0f);
@@ -130,6 +136,26 @@ namespace Infinitum.UI
             activateStatsButton.Width.Set(180, 0);
             activateStatsButton.ChangeColor(Color.Pink);
             activateStatsButton.changeOnMouse = false;
+
+            experienceTextXLabel = new UIText("XP Text X", .8f);
+            experienceTextXLabel.Left.Set(238f, 0f);
+            experienceTextXLabel.Top.Set(148f, 0f);
+
+            experienceTextX = new UINumericTextField("0", SetExperienceTextX);
+            experienceTextX.Left.Set(340f, 0f);
+            experienceTextX.Top.Set(144f, 0f);
+            experienceTextX.Width.Set(70f, 0f);
+            experienceTextX.Height.Set(26f, 0f);
+
+            experienceTextYLabel = new UIText("XP Text Y", .8f);
+            experienceTextYLabel.Left.Set(238f, 0f);
+            experienceTextYLabel.Top.Set(180f, 0f);
+
+            experienceTextY = new UINumericTextField("155", SetExperienceTextY);
+            experienceTextY.Left.Set(340f, 0f);
+            experienceTextY.Top.Set(176f, 0f);
+            experienceTextY.Width.Set(70f, 0f);
+            experienceTextY.Height.Set(26f, 0f);
 
             marginTop = 3;
             marginLeft = 0;
@@ -232,9 +258,13 @@ namespace Infinitum.UI
             foreach (UIText text in statsTexts)
                 InfinitumPanel.Append(text);
 
-            InfinitumPanel.Append(reset);
+            InfinitumPanel.Append(ResetButton);
             InfinitumPanel.Append(activateStatsButton);
             InfinitumPanel.Append(numbers);
+            InfinitumPanel.Append(experienceTextXLabel);
+            InfinitumPanel.Append(experienceTextX);
+            InfinitumPanel.Append(experienceTextYLabel);
+            InfinitumPanel.Append(experienceTextY);
 
             UIPanel skillsPanel = new();
             skillsPanel.Top.Set(statsPanelHeight + panelGap, 0f);
@@ -258,6 +288,30 @@ namespace Infinitum.UI
 
             InfinitumPanel.Append(skillsPanel);
             InfinitumPanel.Append(close);
+        }
+
+        private void SetExperienceTextX(int value)
+        {
+            if (stats == null)
+                return;
+
+            Point position = stats.PlayerSettings.TextsPositions.ExperienceText;
+            stats.PlayerSettings.TextsPositions.ExperienceText = new Point(value, position.Y);
+        }
+
+        private void SetExperienceTextY(int value)
+        {
+            if (stats == null)
+                return;
+
+            Point position = stats.PlayerSettings.TextsPositions.ExperienceText;
+            stats.PlayerSettings.TextsPositions.ExperienceText = new Point(position.X, value);
+        }
+
+        public void SetExperienceTextPosition(Point position)
+        {
+            experienceTextX.SetValue(position.X);
+            experienceTextY.SetValue(position.Y);
         }
 
         public override void Draw(SpriteBatch spriteBatch)
@@ -401,4 +455,5 @@ namespace Infinitum.UI
             firstTimeLoad = false;
         }
     }
+
 }

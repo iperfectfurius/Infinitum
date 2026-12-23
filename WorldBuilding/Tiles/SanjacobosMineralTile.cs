@@ -10,8 +10,8 @@ namespace Infinitum.WorldBuilding.Tiles
 {
     internal class SanjacobosMineralTile : ModTile
     {
-        private const int multiplierStarChance = 100;
-        private const int expStarChance = 2000;
+        private const int MultiplierStarChance = 100;
+        private const int ExpStarChance = 2000;
         public const string TileName = "SanjacobosMineralTile";
 
 
@@ -35,7 +35,6 @@ namespace Infinitum.WorldBuilding.Tiles
         }
         public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
         {
-
             base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
         }
 
@@ -49,9 +48,9 @@ namespace Infinitum.WorldBuilding.Tiles
         }
         public static void GetDrops(int i, int j)
         {
-            if (Main.rand.NextBool(multiplierStarChance))
+            if (Main.rand.NextBool(MultiplierStarChance))
                 Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 32, 16, ModContent.ItemType<MultiplierStarNoItem>());
-            if (Main.rand.NextBool(expStarChance))
+            if (Main.rand.NextBool(ExpStarChance))
                 Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 32, 16, ModContent.ItemType<ExpStar>());
         }
         //public override bool Drop(int i, int j)

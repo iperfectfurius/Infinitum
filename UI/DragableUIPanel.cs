@@ -21,12 +21,18 @@ namespace Infinitum.UI
 
         private void DragStart(UIMouseEvent evt)
         {
+            if (evt.Target is UINumericTextField)
+                return;
+
             CalculatedStyle dimensions = GetDimensions();
             offset = new Vector2(evt.MousePosition.X - dimensions.X, evt.MousePosition.Y - dimensions.Y);
             dragging = true;
         }
         private void DragEnd(UIMouseEvent evt)
         {
+            if (!dragging)
+                return;
+
             Vector2 end = evt.MousePosition;
             dragging = false;
 
