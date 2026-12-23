@@ -83,7 +83,7 @@ namespace Infinitum
             
             showDamageText(PlayerSettings.TextsPositions.CurrentLevel, $"Level {totalLevel}", CombatText.DamagedFriendlyCrit, 120, true);
 
-            InfinitumUI.Instance.stats = this;
+            InfinitumUI.Instance.Stats = this;
             InfinitumUI.Instance.SetExperienceTextPosition(PlayerSettings.TextsPositions.ExperienceText);
             ExpBarUI.Instance.stats = this;
             Skill.Player = this.Player;
