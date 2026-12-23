@@ -5,9 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
-using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.UI;
 
@@ -20,47 +18,47 @@ namespace Infinitum.UI
         public static InfinitumUI Instance;
         public DragableUIPanel InfinitumPanel;
         public bool Visible;
-        public CharacterData stats = null;
-        private const float maxWidth = 460f;
-        private const float statsPanelHeight = 230f;
-        private const float skillsPanelHeight = 260f;
-        private const float panelGap = 8f;
-        private const float maxHeigth = statsPanelHeight + panelGap + skillsPanelHeight;
-        private UIButton ResetButton;
+        public CharacterData Stats = null;
+        private const float MaxWidth = 460f;
+        private const float StatsPanelHeight = 230f;
+        private const float SkillsPanelHeight = 260f;
+        private const float PanelGap = 8f;
+        private const float MaxHeight = StatsPanelHeight + PanelGap + SkillsPanelHeight;
+        private UIButton resetButton;
         private UIButton activateStatsButton;
         private UIButton numbers;
         private UIText experienceTextXLabel;
         private UIText experienceTextYLabel;
         private UINumericTextField experienceTextX;
         private UINumericTextField experienceTextY;
-        private UIButton[] SetsButtons = new UIButton[Enum.GetNames(typeof(UIElementsEnum.ButtonsSets)).Length];
+        private UIButton[] setsButtons = new UIButton[Enum.GetNames(typeof(UIElementsEnum.ButtonsSets)).Length];
         UIText[] statsTexts = new UIText[6];
         UIList skillsElementsPanel = new();
         private bool firstTimeLoad = true;
 
         public InfinitumUI()
         {
-            inicializeUIElements();
+            InitializeUIElements();
         }
         public override void OnInitialize()
         {
             Visible = false;
             Instance = this;
             InfinitumPanel = new DragableUIPanel();
-            InfinitumPanel.Height.Set(maxHeigth, 0f);
-            InfinitumPanel.Width.Set(maxWidth, 0f);
+            InfinitumPanel.Height.Set(MaxHeight, 0f);
+            InfinitumPanel.Width.Set(MaxWidth, 0f);
             InfinitumPanel.PaddingBottom = 0f;
 
             skillsElementsPanel.ListPadding = 0;
-            skillsElementsPanel.Width.Set(maxWidth, 0f);
+            skillsElementsPanel.Width.Set(MaxWidth, 0f);
 
-            InfinitumPanel.Left.Set((Main.screenWidth - InfinitumPanel.Width.Pixels) - (Main.screenWidth / 2) + maxWidth / 2, 0f);
-            InfinitumPanel.Top.Set(Main.screenHeight - InfinitumPanel.Height.Pixels - (Main.screenHeight / 2) + maxHeigth / 2, 0f);
+            InfinitumPanel.Left.Set((Main.screenWidth - InfinitumPanel.Width.Pixels) - (Main.screenWidth / 2) + MaxWidth / 2, 0f);
+            InfinitumPanel.Top.Set(Main.screenHeight - InfinitumPanel.Height.Pixels - (Main.screenHeight / 2) + MaxHeight / 2, 0f);
 
-            addUIElementsToPanel();
+            AddUIElementsToPanel();
             Append(InfinitumPanel);
         }
-        private void inicializeUIElements()
+        private void InitializeUIElements()
         {
             //need improve...
             float marginTop = 8;
@@ -107,21 +105,21 @@ namespace Infinitum.UI
             buttonDelSet.OwnStat = (int)UIElementsEnum.SetsActions.DeleteSet;
             buttonDelSet.changeOnMouse = false;
 
-            SetsButtons[(int)UIElementsEnum.ButtonsSets.ButtonChangeSet] = buttonChangeSet;
-            SetsButtons[(int)UIElementsEnum.ButtonsSets.ButtonAddSet] = buttonAddSet;
-            SetsButtons[(int)UIElementsEnum.ButtonsSets.ButtonDeleteSet] = buttonDelSet;
+            setsButtons[(int)UIElementsEnum.ButtonsSets.ButtonChangeSet] = buttonChangeSet;
+            setsButtons[(int)UIElementsEnum.ButtonsSets.ButtonAddSet] = buttonAddSet;
+            setsButtons[(int)UIElementsEnum.ButtonsSets.ButtonDeleteSet] = buttonDelSet;
 
             marginTop += 22f;
             //refactor with 1 method?
-            ResetButton = new UIButton("Reset Skills", restartProgress);
-            ResetButton.Top.Set(marginTop, 0f);
-            ResetButton.Left.Set(marginLeft, 0f);
-            ResetButton.Height.Set(20f, 0);
-            ResetButton.Width.Set(180, 0);
-            ResetButton.ChangeColor(new Color(205, 61, 61));
-            ResetButton.changeOnMouse = false;
+            resetButton = new UIButton("Reset Skills", RestartProgress);
+            resetButton.Top.Set(marginTop, 0f);
+            resetButton.Left.Set(marginLeft, 0f);
+            resetButton.Height.Set(20f, 0);
+            resetButton.Width.Set(180, 0);
+            resetButton.ChangeColor(new Color(205, 61, 61));
+            resetButton.changeOnMouse = false;
 
-            numbers = new UIButton("Disable XP Numbers", activateNumbers);
+            numbers = new UIButton("Disable XP Numbers", ActivateNumbers);
             numbers.Top.Set(marginTop + 22, 0f);
             numbers.Left.Set(marginLeft, 0f);
             numbers.Height.Set(20f, 0);
@@ -129,7 +127,7 @@ namespace Infinitum.UI
             numbers.ChangeColor(Color.Purple);
             numbers.changeOnMouse = false;
 
-            activateStatsButton = new UIButton("Disable Stats", activateStats);
+            activateStatsButton = new UIButton("Disable Stats", ActivateStats);
             activateStatsButton.Top.Set(marginTop + 44, 0f);
             activateStatsButton.Left.Set(marginLeft, 0f);
             activateStatsButton.Height.Set(20f, 0);
@@ -160,8 +158,8 @@ namespace Infinitum.UI
             marginTop = 3;
             marginLeft = 0;
 
-            skillsElementsPanel.Width.Set(maxWidth - 25, 0);
-            skillsElementsPanel.Height.Set(skillsPanelHeight, 0);
+            skillsElementsPanel.Width.Set(MaxWidth - 25, 0);
+            skillsElementsPanel.Height.Set(SkillsPanelHeight, 0);
 
             UIText costText = new UIText("Cost");
             costText.Top.Set(marginTop - 20, 0f);
@@ -186,7 +184,7 @@ namespace Infinitum.UI
                 UIText cost = new UIText("test");
 
                 skill.Height.Set(20f, 0);
-                skill.Width.Set(maxWidth - 15, 0);
+                skill.Width.Set(MaxWidth - 15, 0);
 
                 text.Left.Set(0, 0f);
                 text.Height.Set(20f, 0);
@@ -243,22 +241,22 @@ namespace Infinitum.UI
             }
         }
 
-        private void addUIElementsToPanel()
+        private void AddUIElementsToPanel()
         {
             UIImageButton close = new(ModContent.Request<Texture2D>("Infinitum/UI/Textures/close"));
             close.Top.Set(0f, 0f);
-            close.Left.Set(maxWidth - 25, 0f);
+            close.Left.Set(MaxWidth - 25, 0f);
             close.Height.Set(22, 0);
             close.Width.Set(22, 0);
             close.OnLeftClick += (e, i) => Visible = false;
 
-            foreach (UIButton button in SetsButtons)
+            foreach (UIButton button in setsButtons)
                 InfinitumPanel.Append(button);
 
             foreach (UIText text in statsTexts)
                 InfinitumPanel.Append(text);
 
-            InfinitumPanel.Append(ResetButton);
+            InfinitumPanel.Append(resetButton);
             InfinitumPanel.Append(activateStatsButton);
             InfinitumPanel.Append(numbers);
             InfinitumPanel.Append(experienceTextXLabel);
@@ -267,10 +265,10 @@ namespace Infinitum.UI
             InfinitumPanel.Append(experienceTextY);
 
             UIPanel skillsPanel = new();
-            skillsPanel.Top.Set(statsPanelHeight + panelGap, 0f);
+            skillsPanel.Top.Set(StatsPanelHeight + PanelGap, 0f);
             skillsPanel.Left.Set(0f, 0f);
-            skillsPanel.Height.Set(skillsPanelHeight, 0f);
-            skillsPanel.Width.Set(maxWidth, 0f);
+            skillsPanel.Height.Set(SkillsPanelHeight, 0f);
+            skillsPanel.Width.Set(MaxWidth, 0f);
             skillsPanel.PaddingRight = 0f;
             skillsPanel.OverflowHidden = true;
 
@@ -292,20 +290,20 @@ namespace Infinitum.UI
 
         private void SetExperienceTextX(int value)
         {
-            if (stats == null)
+            if (Stats == null)
                 return;
 
-            Point position = stats.PlayerSettings.TextsPositions.ExperienceText;
-            stats.PlayerSettings.TextsPositions.ExperienceText = new Point(value, position.Y);
+            Point position = Stats.PlayerSettings.TextsPositions.ExperienceText;
+            Stats.PlayerSettings.TextsPositions.ExperienceText = new Point(value, position.Y);
         }
 
         private void SetExperienceTextY(int value)
         {
-            if (stats == null)
+            if (Stats == null)
                 return;
 
-            Point position = stats.PlayerSettings.TextsPositions.ExperienceText;
-            stats.PlayerSettings.TextsPositions.ExperienceText = new Point(position.X, value);
+            Point position = Stats.PlayerSettings.TextsPositions.ExperienceText;
+            Stats.PlayerSettings.TextsPositions.ExperienceText = new Point(position.X, value);
         }
 
         public void SetExperienceTextPosition(Point position)
@@ -327,7 +325,7 @@ namespace Infinitum.UI
                 return;
             }
 
-            if (stats.RecentChanged)
+            if (Stats.RecentChanged)
             {
                 try
                 {
@@ -338,7 +336,7 @@ namespace Infinitum.UI
                     Infinitum.instance.ChatMessage("[Infinitum] Error on UI", Color.Red);
 
                 }
-                stats.RecentChanged = false;
+                Stats.RecentChanged = false;
             }
 
             base.Update(gameTime);
@@ -349,54 +347,54 @@ namespace Infinitum.UI
             switch (me.Text)
             {
                 case "+":
-                    if (stats.ApplyStats(me.OwnStat, SkillEnums.Actions.LevelUp))
+                    if (Stats.ApplyStats(me.OwnStat, SkillEnums.Actions.LevelUp))
                     {
                         SoundEngine.PlaySound(SoundID.AchievementComplete);
-                        //((UIButton)listeningElement.Parent).hoverText = $"Level: {stats.Skills[me.OwnStat].Level}";
+                        //((UIButton)listeningElement.Parent).hoverText = $"Level: {Stats.Skills[me.OwnStat].Level}";
                     }
                     break;
                 case "-":
-                    if (stats.ApplyStats(me.OwnStat, SkillEnums.Actions.LevelDown)) SoundEngine.PlaySound(SoundID.AchievementComplete);
+                    if (Stats.ApplyStats(me.OwnStat, SkillEnums.Actions.LevelDown)) SoundEngine.PlaySound(SoundID.AchievementComplete);
                     break;
                 case "All":
-                    if (stats.ApplyStats(me.OwnStat, SkillEnums.Actions.LevelUpAll)) SoundEngine.PlaySound(SoundID.AchievementComplete);
+                    if (Stats.ApplyStats(me.OwnStat, SkillEnums.Actions.LevelUpAll)) SoundEngine.PlaySound(SoundID.AchievementComplete);
                     break;
                 case "×":
-                    stats.Skills[me.OwnStat].AutomaticMode = true;
-                    stats.RecentChanged = true;
+                    Stats.Skills[me.OwnStat].AutomaticMode = true;
+                    Stats.RecentChanged = true;
                     SoundEngine.PlaySound(SoundID.AchievementComplete);
                     break;
                 case "✓":
-                    stats.Skills[me.OwnStat].AutomaticMode = false;
-                    stats.RecentChanged = true;
+                    Stats.Skills[me.OwnStat].AutomaticMode = false;
+                    Stats.RecentChanged = true;
                     SoundEngine.PlaySound(SoundID.AchievementComplete);
                     break;
                 default:
                     break;
             }
         }
-        private void restartProgress(UIMouseEvent evt, UIElement listeningElement)
+        private void RestartProgress(UIMouseEvent evt, UIElement listeningElement)
         {
-            stats.ResetCurrentSkills();
+            Stats.ResetCurrentSkills();
             SoundEngine.PlaySound(SoundID.Camera);
         }
 
-        private void activateStats(UIMouseEvent evt, UIElement listeningElement)
+        private void ActivateStats(UIMouseEvent evt, UIElement listeningElement)
         {
-            stats.Activate = !stats.Activate;
-            stats.RecentChanged = true;
+            Stats.Activate = !Stats.Activate;
+            Stats.RecentChanged = true;
             SoundEngine.PlaySound(SoundID.ChesterOpen);
         }
-        private void activateNumbers(UIMouseEvent evt, UIElement listeningElement)
+        private void ActivateNumbers(UIMouseEvent evt, UIElement listeningElement)
         {
-            stats.DisplayNumbers = !stats.DisplayNumbers;
-            stats.RecentChanged = true;
+            Stats.DisplayNumbers = !Stats.DisplayNumbers;
+            Stats.RecentChanged = true;
             SoundEngine.PlaySound(SoundID.AchievementComplete);
         }
 
         private void ApplySet(UIMouseEvent evt, UIElement listeningElement)
         {
-            stats.SetActions((UIElementsEnum.SetsActions)Enum.Parse(typeof(UIElementsEnum.SetsActions), ((UIButton)listeningElement.Parent).OwnStat.ToString()));
+            Stats.SetActions((UIElementsEnum.SetsActions)Enum.Parse(typeof(UIElementsEnum.SetsActions), ((UIButton)listeningElement.Parent).OwnStat.ToString()));
             SoundEngine.PlaySound(SoundID.ChesterOpen);
         }
 
@@ -405,19 +403,19 @@ namespace Infinitum.UI
             List<UIElement> skills = skillsElementsPanel._items;
             if (firstTimeLoad) SetOwnStatsToButtons(skills);
 
-            (float xpMultiplier, float multiplierFromDiff) = stats.GetTotalXpMultiplier;
+            (float xpMultiplier, float multiplierFromDiff) = Stats.GetTotalXpMultiplier;
 
-            statsTexts[(int)UIElementsEnum.StatsOrder.Level].SetText("Level: " + stats.Level);
-            statsTexts[(int)UIElementsEnum.StatsOrder.Exp].SetText($"Exp: {stats.Exp.ToString("n0")}/{stats.ExpToLevel} ({((float)stats.Exp / stats.ExpToLevel) * 100:n1}%)");
+            statsTexts[(int)UIElementsEnum.StatsOrder.Level].SetText("Level: " + Stats.Level);
+            statsTexts[(int)UIElementsEnum.StatsOrder.Exp].SetText($"Exp: {Stats.Exp.ToString("n0")}/{Stats.ExpToLevel} ({((float)Stats.Exp / Stats.ExpToLevel) * 100:n1}%)");
             statsTexts[(int)UIElementsEnum.StatsOrder.ExpMultiplier].SetText($"[c/FFA500:XP Multiplier]: [c/87CEFA:{(xpMultiplier * 100):n1}%] + [c/DDA0DD:Difficulty ({multiplierFromDiff * 100:n1}%)]");
-            statsTexts[(int)UIElementsEnum.StatsOrder.TotalLevel].SetText($"Total Level: {stats.TotalLevel}");
-            statsTexts[(int)UIElementsEnum.StatsOrder.TotalKills].SetText("Total Kills: " + stats.TotalNpcsKilled);
-            statsTexts[(int)UIElementsEnum.StatsOrder.AverageXP].SetText($"Average XP: {stats.getAvgXP():n2}");
-            activateStatsButton.Text = stats.Activate ? "Disable Stats" : "Enable Stats";
-            numbers.Text = stats.DisplayNumbers ? "Disable Numbers" : "Enable Numbers";
+            statsTexts[(int)UIElementsEnum.StatsOrder.TotalLevel].SetText($"Total Level: {Stats.TotalLevel}");
+            statsTexts[(int)UIElementsEnum.StatsOrder.TotalKills].SetText("Total Kills: " + Stats.TotalNpcsKilled);
+            statsTexts[(int)UIElementsEnum.StatsOrder.AverageXP].SetText($"Average XP: {Stats.getAvgXP():n2}");
+            activateStatsButton.Text = Stats.Activate ? "Disable Stats" : "Enable Stats";
+            numbers.Text = Stats.DisplayNumbers ? "Disable Numbers" : "Enable Numbers";
 
-            SetsButtons[(int)UIElementsEnum.ButtonsSets.ButtonChangeSet].Text = $"Change Set ({stats.SetSelected})";
-            SetsButtons[(int)UIElementsEnum.ButtonsSets.ButtonChangeSet].hoverText = $"Set {stats.SetSelected} of {stats.SetCount - 1}";
+            setsButtons[(int)UIElementsEnum.ButtonsSets.ButtonChangeSet].Text = $"Change Set ({Stats.SetSelected})";
+            setsButtons[(int)UIElementsEnum.ButtonsSets.ButtonChangeSet].hoverText = $"Set {Stats.SetSelected} of {Stats.SetCount - 1}";
 
             for (int i = 1; i < SkillEnums.GetNumberOfSkills + 1; i++)
             {
@@ -428,15 +426,15 @@ namespace Infinitum.UI
                 UIText costText = (UIText)skill.Children.ElementAt(5);
                 UIButton automaticButton = (UIButton)skill.Children.ElementAt(6);
 
-                skillText.SetText($"{stats.Skills[skillNumber].DisplayName}: {stats.Skills[skillNumber].GetStatText()}");
-                skillText.hoverText = $"Level: {ColorText.SetTextColor(stats.Skills[skillNumber].Level, ColorText.Blue)}" +
-                    $" Total Level Spend: {stats.Skills[skillNumber].TotalSpend}";
+                skillText.SetText($"{Stats.Skills[skillNumber].DisplayName}: {Stats.Skills[skillNumber].GetStatText()}");
+                skillText.hoverText = $"Level: {ColorText.SetTextColor(Stats.Skills[skillNumber].Level, ColorText.Blue)}" +
+                    $" Total Level Spend: {Stats.Skills[skillNumber].TotalSpend}";
 
                 //skillText.hoverText = $"{ColorText.}";
 
-                costText.SetText($"{stats.Skills[skillNumber].Cost}");
+                costText.SetText($"{Stats.Skills[skillNumber].Cost}");
 
-                automaticButton.ChangeBackgroundFromValue(stats.Skills[skillNumber].AutomaticMode);
+                automaticButton.ChangeBackgroundFromValue(Stats.Skills[skillNumber].AutomaticMode);
             }
         }
 
