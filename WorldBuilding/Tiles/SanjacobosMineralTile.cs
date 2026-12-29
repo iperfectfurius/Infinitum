@@ -1,4 +1,7 @@
 ﻿
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Infinitum.Items;
 using Infinitum.Items.Ores;
 using Microsoft.Xna.Framework;
@@ -12,6 +15,8 @@ namespace Infinitum.WorldBuilding.Tiles
     {
         private const int MultiplierStarChance = 100;
         private const int ExpStarChance = 2000;
+        private static bool isExcavating;
+        private static HashSet<Point16> connectedTilesToDestroy = [];
         public const string TileName = "SanjacobosMineralTile";
 
 
@@ -36,6 +41,93 @@ namespace Infinitum.WorldBuilding.Tiles
         public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
         {
             base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || connectedTilesToDestroy.Any(e => e == new Point16(i, j)) || fail || effectOnly)
+                return;
+
+            List<Point16> vein = FindConnectedTiles(i, j);
+            if (vein.Count <= 1)
+                return;
+
+            connectedTilesToDestroy = [.. connectedTilesToDestroy.Concat(vein)];
+
+            if (!isExcavating)
+                DestroyNeighborVeins(i, j, noItem);
+        }
+
+        private List<Point16> FindConnectedTiles(int startX, int startY)
+        {
+            var connectedTiles = new List<Point16>();
+            var pendingTiles = new Queue<Point16>();
+            var visitedTiles = new HashSet<Point16>();
+            Point16 start = new(startX, startY);
+
+            pendingTiles.Enqueue(start);
+            visitedTiles.Add(start);
+
+            while (pendingTiles.Count > 0)
+            {
+                Point16 current = pendingTiles.Dequeue();
+                connectedTiles.Add(current);
+
+                for (int xOffset = -1; xOffset <= 1; xOffset++)
+                {
+                    for (int yOffset = -1; yOffset <= 1; yOffset++)
+                    {
+                        if (xOffset == 0 && yOffset == 0)
+                            continue;
+
+                        int neighborX = current.X + xOffset;
+                        int neighborY = current.Y + yOffset;
+                        if (neighborX < 0 || neighborX >= Main.maxTilesX || neighborY < 0 || neighborY >= Main.maxTilesY)
+                            continue;
+
+                        Point16 neighbor = new(neighborX, neighborY);
+                        if (!visitedTiles.Add(neighbor))
+                            continue;
+
+                        Tile tile = Main.tile[neighborX, neighborY];
+                        if (tile.HasTile && tile.TileType == Type)
+                            pendingTiles.Enqueue(neighbor);
+                    }
+                }
+            }
+
+            return connectedTiles;
+        }
+        private void DestroyNeighborVeins(int i, int j, bool noItem)
+        {
+            isExcavating = true;
+
+            while (connectedTilesToDestroy.Count > 0)
+            {
+
+                Point16 position = connectedTilesToDestroy.FirstOrDefault();
+                if (position == default)
+                    break;
+                //if (position.X == i && position.Y == j)
+                //    continue;
+
+                Tile tile = Main.tile[position.X, position.Y];
+                if (!tile.HasTile || tile.TileType != Type)
+                {
+                    connectedTilesToDestroy.Remove(position);
+                    continue;
+                }
+                    
+                connectedTilesToDestroy.Remove(position);
+                WorldGen.KillTile(position.X, position.Y, noItem: noItem);
+                if (Main.netMode == NetmodeID.Server && !Main.tile[position.X, position.Y].HasTile)
+                {
+                    int action = noItem ? 4 : 0;
+                    NetMessage.SendData(MessageID.TileManipulation, number: action, number2: position.X, number3: position.Y);
+                }
+
+                Task.Delay(25).ContinueWith(_ => Main.QueueMainThreadAction(() => DestroyNeighborVeins(i, j, noItem)));
+                return;
+            }
+
+            isExcavating = false;
         }
 
         public override void KillMultiTile(int i, int j, int frameX, int frameY)
